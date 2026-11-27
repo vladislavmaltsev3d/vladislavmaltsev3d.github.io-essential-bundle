@@ -67,6 +67,158 @@
       letter-spacing: -.06em;
     }
     .hero p { max-width: 45ch; margin-top: 1rem; color: var(--muted); }
+
+    .launch-sale {
+      --ink:#171717;
+      --muted:#666560;
+      --line:rgba(0,0,0,.10);
+      --glass:#fff;
+      --radius:10px;
+      --sale:#ff396a;
+      --sale-deep:#e0164c;
+      position:relative;
+      isolation:isolate;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto auto;
+      align-items:center;
+      gap:clamp(18px,3.2vw,40px);
+      margin-top:12px;
+      padding:clamp(24px,3.6vw,40px) clamp(22px,3.6vw,44px);
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background-color:var(--glass);
+      background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);
+      background-size:27px 27px;
+      background-position:-1px -1px;
+      color:var(--ink);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px #00000008;
+    }
+    .launch-sale:before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      top:0;
+      left:0;
+      right:-108px;
+      bottom:-108px;
+      pointer-events:none;
+      background-image:radial-gradient(circle,rgba(255,57,106,.55) 1.4px,transparent 1.9px),radial-gradient(circle,rgba(0,0,0,.16) 1px,transparent 1.35px),radial-gradient(circle,rgba(0,0,0,.2) 1.6px,transparent 2.1px);
+      background-size:108px 108px,27px 27px,163px 163px;
+      background-position:41px 23px,13px 7px,97px 61px;
+      will-change:transform;
+      animation:sale-drift 36s linear infinite;
+    }
+    .launch-sale:after {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      top:clamp(-80px,-6vw,-46px);
+      right:clamp(-80px,-6vw,-46px);
+      width:clamp(150px,19vw,210px);
+      height:clamp(150px,19vw,210px);
+      border:1.5px solid rgba(0,0,0,.09);
+      border-top-color:var(--sale);
+      border-right-color:rgba(255,57,106,.45);
+      border-radius:25%;
+      pointer-events:none;
+      animation:sale-orbit 9s linear infinite;
+    }
+    .sale-meta {
+      display:grid;
+      gap:14px;
+      min-width:0;
+    }
+    .sale-label {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--sale-deep);
+      font-size:clamp(13px,1.5vw,16px);
+      font-weight:800;
+      line-height:1;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .sale-dot {
+      width:9px;
+      height:9px;
+      flex:0 0 auto;
+      border-radius:25%;
+      background:var(--sale);
+      animation:sale-pulse 1.8s ease-out infinite;
+    }
+    .sale-limit {
+      color:var(--muted);
+      font-size:clamp(20px,2.7vw,30px);
+      font-weight:500;
+      line-height:1.15;
+      letter-spacing:-.025em;
+    }
+    .sale-limit strong {
+      display:block;
+      color:var(--ink);
+      font-weight:750;
+    }
+    .sale-discount {
+      position:relative;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      color:var(--sale);
+      font-size:clamp(56px,9.4vw,104px);
+      font-weight:850;
+      line-height:.86;
+      letter-spacing:-.065em;
+      white-space:nowrap;
+      text-shadow:0 0 2px #fff,0 0 14px rgba(255,255,255,.9);
+    }
+    .sale-discount small {
+      color:var(--ink);
+      font-size:.27em;
+      font-weight:800;
+      letter-spacing:.1em;
+    }
+    .sale-price {
+      display:flex;
+      align-items:baseline;
+      gap:clamp(10px,1.5vw,16px);
+      padding-left:clamp(18px,3.2vw,40px);
+      border-left:1px solid rgba(0,0,0,.1);
+      white-space:nowrap;
+      text-shadow:0 0 2px #fff,0 0 12px rgba(255,255,255,.9);
+    }
+    .sale-was {
+      color:#9a9993;
+      font-size:clamp(32px,5vw,54px);
+      font-weight:600;
+      line-height:.9;
+      letter-spacing:-.045em;
+      text-decoration:line-through;
+      text-decoration-color:var(--sale);
+      text-decoration-thickness:4px;
+    }
+    .sale-now {
+      color:var(--ink);
+      font-size:clamp(44px,7vw,78px);
+      font-weight:850;
+      line-height:.9;
+      letter-spacing:-.06em;
+    }
+    .sale-value-label { font-weight: 800; font-size: .85rem; letter-spacing: .1em; }
+    .sale-limit time { white-space: nowrap; }
+    @keyframes sale-pulse{0%{box-shadow:0 0 0 0 rgba(255,57,106,.65)}70%,100%{box-shadow:0 0 0 9px rgba(255,57,106,0)}}
+    @keyframes sale-drift{to{transform:translate3d(-108px,-108px,0)}}
+    @keyframes sale-orbit{to{transform:rotate(360deg)}}
+    @media(max-width:680px){.launch-sale{grid-template-columns:auto auto;justify-content:space-between;row-gap:22px}.sale-meta{grid-column:1/-1;gap:10px}.sale-limit strong{display:inline}.sale-price{padding-left:0;border-left:0}}
+    @media(max-width:380px){.launch-sale{grid-template-columns:minmax(0,1fr)}.sale-price{padding-top:18px;border-top:1px solid rgba(0,0,0,.1)}}
+    @media (prefers-reduced-motion: reduce) {
+      .launch-sale::before, .launch-sale::after, .sale-dot { animation: none; will-change: auto; }
+    }
+    .page-is-hidden .launch-sale::before, .page-is-hidden .launch-sale::after,
+    .page-is-hidden .sale-dot { animation-play-state: paused; }
     .product-media img, .addon-card img {
       aspect-ratio: 16 / 9;
       object-fit: cover;
@@ -179,6 +331,14 @@
     <section class="hero wrap" aria-labelledby="bundle-title">
       <h1 id="bundle-title">Lazy 3D Everyday Essentials Addons Bundle</h1>
       <p>Four Blender addons for lighting, volumetric fog, scene details, and a film-inspired finish.</p>
+      <aside class="launch-sale" aria-labelledby="bundle-offer-label">
+        <div class="sale-meta">
+          <span class="sale-label" id="bundle-offer-label"><span class="sale-dot" aria-hidden="true"></span>Limited Offer</span>
+          <span class="sale-limit"><strong>Only <time datetime="2026-11-27">Nov 27</time> – <time datetime="2026-12-05">Dec 5</time></strong></span>
+        </div>
+        <div class="sale-discount">70% <small>OFF</small></div>
+        <div class="sale-price"><span class="sale-now">$122</span><span class="sale-value-label">VALUE</span></div>
+      </aside>
     </section>
 
     <section class="section" id="included">
@@ -415,6 +575,12 @@
   </footer>
 
   <script>
+    function syncOfferAnimation() {
+      document.documentElement.classList.toggle("page-is-hidden", document.hidden);
+    }
+    document.addEventListener("visibilitychange", syncOfferAnimation);
+    syncOfferAnimation();
+
     document.querySelectorAll(".compare-control input").forEach((slider) => {
       const stage = slider.closest(".gallery-card").querySelector(".compare-stage");
       function updateComparison() {
