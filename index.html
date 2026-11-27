@@ -52,15 +52,9 @@
     .site-header a { text-decoration: none; }
     .site-header a:hover { text-decoration: underline; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
-      gap: clamp(1.5rem, 5vw, 4rem);
-      padding-block: clamp(2rem, 7vw, 5rem);
-    }
+    .hero { padding-block: clamp(2rem, 7vw, 5rem); }
     h1 {
-      max-width: 13ch;
+      max-width: 22ch;
       font-size: clamp(2.45rem, 5.4vw, 4.4rem);
       letter-spacing: -.06em;
     }
@@ -76,14 +70,11 @@
       font-weight: 650;
     }
     .button:hover { color: #fff; background: var(--accent-hover); }
-    .hero-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-    .hero-media figure { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .hero-media img, .product-media img, .addon-card img {
+    .product-media img, .addon-card img {
       aspect-ratio: 16 / 9;
       object-fit: cover;
       background: var(--surface);
     }
-    .hero-media figcaption { padding: .35rem .6rem; font-size: .79rem; font-weight: 650; }
 
     .section { padding-block: clamp(2.25rem, 5vw, 3.75rem); border-top: 1px solid var(--line); }
     .section h2 { margin-bottom: 1.35rem; }
@@ -167,7 +158,6 @@
     .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 
     @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; }
       h1 { max-width: 18ch; }
       .addons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -191,29 +181,9 @@
 
   <main>
     <section class="hero wrap" aria-labelledby="bundle-title">
-      <div>
-        <h1 id="bundle-title">Lazy 3D Everyday Essentials Addons Bundle</h1>
-        <p>Four Blender addons for lighting, volumetric fog, scene details, and a film-inspired finish.</p>
-        <a class="button" href="#included">Explore the addons</a>
-      </div>
-      <div class="hero-media">
-        <figure>
-          <img src="https://assets.superhivemarket.com/cache/d144e36a33b367457e13a5df22b8ca43.jpg" alt="" decoding="async">
-          <figcaption>Light Master Pro</figcaption>
-        </figure>
-        <figure>
-          <img src="https://assets.superhivemarket.com/cache/7c6b710e3854f6f4097030d621708bf5.jpg" alt="" decoding="async">
-          <figcaption>Physical Fog Pro</figcaption>
-        </figure>
-        <figure>
-          <img src="https://assets.superhivemarket.com/cache/05fa08fd86d651d7baa763fe3e53c6b8.jpg" alt="" decoding="async">
-          <figcaption>Lazy Composer 2 Pro</figcaption>
-        </figure>
-        <figure>
-          <img src="https://assets.superhivemarket.com/store/productimage/1363863/image/thumb-5b63149548f72b7d4b1565eed6ce83a4.jpg" alt="" decoding="async">
-          <figcaption>Lazy Realism FX</figcaption>
-        </figure>
-      </div>
+      <h1 id="bundle-title">Lazy 3D Everyday Essentials Addons Bundle</h1>
+      <p>Four Blender addons for lighting, volumetric fog, scene details, and a film-inspired finish.</p>
+      <a class="button" href="#included">Explore the addons</a>
     </section>
 
     <section class="section" id="included">
