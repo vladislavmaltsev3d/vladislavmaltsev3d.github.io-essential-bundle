@@ -121,11 +121,20 @@
     }
     .compare-stage { position: relative; isolation: isolate; background: var(--surface); }
     .compare-stage img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--surface); }
+    .realism-compare .compare-stage { --split: 90%; }
+    .realism-compare .compare-stage img { aspect-ratio: 2 / 1; }
+    .leaves-preview { grid-column: 1 / -1; }
+    .leaves-preview video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+    }
     .compare-stage .before {
       position: absolute;
       inset: 0;
       height: 100%;
-      clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+      clip-path: inset(0 0 0 var(--split, 50%));
     }
     .compare-stage::after {
       content: "";
@@ -293,15 +302,43 @@
       <div class="wrap">
         <h2>Addon previews</h2>
         <div class="gallery-grid">
+          <figure class="gallery-card realism-compare">
+            <div class="compare-stage">
+              <img src="https://assets.superhivemarket.com/cache/1278a40da4fe426d43e8dabd20b976e1.jpg" width="2000" height="1000" alt="Autumn scene after applying Lazy Realism FX" loading="lazy" decoding="async">
+              <img class="before" src="https://assets.superhivemarket.com/cache/b5b1b3160235c54ed4f571c6fcce8696.jpg" width="2000" height="1000" alt="Autumn scene before applying Lazy Realism FX" loading="lazy" decoding="async">
+            </div>
+            <div class="compare-control">
+              <span>After</span>
+              <input type="range" min="0" max="100" value="90" aria-label="Compare the Example 1 · Autumn scene after and before Lazy Realism FX">
+              <span>Before</span>
+            </div>
+            <figcaption class="gallery-caption">Lazy Realism FX · Example 1 · Autumn</figcaption>
+          </figure>
+          <figure class="gallery-card realism-compare">
+            <div class="compare-stage">
+              <img src="https://assets.superhivemarket.com/cache/b7c23b5cf0cdc6ceca9d0833c508c2b0.jpg" width="2000" height="1000" alt="Misty Forest scene after applying Lazy Realism FX" loading="lazy" decoding="async">
+              <img class="before" src="https://assets.superhivemarket.com/cache/f5c277afbf4e6bb63cc2b939d75f0e75.jpg" width="2000" height="1000" alt="Misty Forest scene before applying Lazy Realism FX" loading="lazy" decoding="async">
+            </div>
+            <div class="compare-control">
+              <span>After</span>
+              <input type="range" min="0" max="100" value="90" aria-label="Compare the Example 2 · Misty Forest scene after and before Lazy Realism FX">
+              <span>Before</span>
+            </div>
+            <figcaption class="gallery-caption">Lazy Realism FX · Example 2 · Misty Forest</figcaption>
+          </figure>
+          <figure class="gallery-card leaves-preview">
+            <video src="https://vladislavmaltsev3d.github.io/vladislavmaltsev3d.github.io-lazyrealismfx/Cool%20Leaves.mp4" width="2000" height="1000" muted loop autoplay playsinline controls preload="metadata" aria-label="Physical Leaves physics preview"></video>
+            <figcaption class="gallery-caption">Lazy Realism FX · Physical Leaves</figcaption>
+          </figure>
           <figure class="gallery-card">
             <div class="compare-stage">
               <img src="https://assets.superhivemarket.com/cache/099dfd8f05ff6395f09b4bb6d5a7939c.png" alt="Lazy Composer 2 Pro after result in cave scene" loading="lazy" decoding="async">
               <img class="before" src="https://assets.superhivemarket.com/cache/ee865049f567ac067415e605dd590cca.png" alt="Lazy Composer 2 Pro before cave scene" loading="lazy" decoding="async">
             </div>
             <div class="compare-control">
-              <span>Before</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after for Lazy Composer 2 Pro cave scene">
               <span>After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare after and before for Lazy Composer 2 Pro cave scene">
+              <span>Before</span>
             </div>
             <figcaption class="gallery-caption">Lazy Composer 2 Pro</figcaption>
           </figure>
@@ -311,9 +348,9 @@
               <img class="before" src="https://assets.superhivemarket.com/cache/d3b8e25304dc23803bf2708248d8930c.png" alt="Lazy Composer 2 Pro before result on vintage car" loading="lazy" decoding="async">
             </div>
             <div class="compare-control">
-              <span>Before</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after for Lazy Composer 2 Pro car scene">
               <span>After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare after and before for Lazy Composer 2 Pro car scene">
+              <span>Before</span>
             </div>
             <figcaption class="gallery-caption">Lazy Composer 2 Pro</figcaption>
           </figure>
@@ -335,37 +372,37 @@
           </figure>
           <figure class="gallery-card">
             <div class="compare-stage">
-              <img src="https://assets.superhivemarket.com/cache/eb03c17532713e88e01abcb8ebce68a1.jpg" alt="Light Master Pro comparison without addon 1" loading="lazy" decoding="async">
-              <img class="before" src="https://assets.superhivemarket.com/cache/bf9f693743aebc55e2e9e72f59b88f2d.jpg" alt="Light Master Pro comparison with addon 1" loading="lazy" decoding="async">
+              <img src="https://assets.superhivemarket.com/cache/bf9f693743aebc55e2e9e72f59b88f2d.jpg" alt="Light Master Pro comparison with addon 1" loading="lazy" decoding="async">
+              <img class="before" src="https://assets.superhivemarket.com/cache/eb03c17532713e88e01abcb8ebce68a1.jpg" alt="Light Master Pro comparison without addon 1" loading="lazy" decoding="async">
             </div>
             <div class="compare-control">
-              <span>With addon</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro with addon and without addon, example 1">
-              <span>Without addon</span>
+              <span>After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro after and before, example 1">
+              <span>Before</span>
             </div>
             <figcaption class="gallery-caption">Light Master Pro</figcaption>
           </figure>
           <figure class="gallery-card">
             <div class="compare-stage">
-              <img src="https://assets.superhivemarket.com/cache/caf1463b707744a46a361bba60957727.jpg" alt="Light Master Pro comparison without addon 2" loading="lazy" decoding="async">
-              <img class="before" src="https://assets.superhivemarket.com/cache/99ce2f2420b4a2a3bd5050772d441396.jpg" alt="Light Master Pro comparison with addon 2" loading="lazy" decoding="async">
+              <img src="https://assets.superhivemarket.com/cache/99ce2f2420b4a2a3bd5050772d441396.jpg" alt="Light Master Pro comparison with addon 2" loading="lazy" decoding="async">
+              <img class="before" src="https://assets.superhivemarket.com/cache/caf1463b707744a46a361bba60957727.jpg" alt="Light Master Pro comparison without addon 2" loading="lazy" decoding="async">
             </div>
             <div class="compare-control">
-              <span>With addon</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro with addon and without addon, example 2">
-              <span>Without addon</span>
+              <span>After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro after and before, example 2">
+              <span>Before</span>
             </div>
             <figcaption class="gallery-caption">Light Master Pro</figcaption>
           </figure>
           <figure class="gallery-card">
             <div class="compare-stage">
-              <img src="https://assets.superhivemarket.com/cache/073a4945f40666ea2feb8c1506f74031.jpg" alt="Light Master Pro comparison without addon 3" loading="lazy" decoding="async">
-              <img class="before" src="https://assets.superhivemarket.com/cache/1ecbf5a32fcabfee903aa15a6a5ddcb3.jpg" alt="Light Master Pro comparison with addon 3" loading="lazy" decoding="async">
+              <img src="https://assets.superhivemarket.com/cache/1ecbf5a32fcabfee903aa15a6a5ddcb3.jpg" alt="Light Master Pro comparison with addon 3" loading="lazy" decoding="async">
+              <img class="before" src="https://assets.superhivemarket.com/cache/073a4945f40666ea2feb8c1506f74031.jpg" alt="Light Master Pro comparison without addon 3" loading="lazy" decoding="async">
             </div>
             <div class="compare-control">
-              <span>With addon</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro with addon and without addon, example 3">
-              <span>Without addon</span>
+              <span>After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare Light Master Pro after and before, example 3">
+              <span>Before</span>
             </div>
             <figcaption class="gallery-caption">Light Master Pro</figcaption>
           </figure>
