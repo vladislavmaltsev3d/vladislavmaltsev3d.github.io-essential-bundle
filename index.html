@@ -11,7 +11,6 @@
       --ink: #1c211d;
       --muted: #535b53;
       --line: #d9ddd5;
-      --paper: #fafaf7;
       --surface: #ffffff;
       --accent: #365343;
       --accent-hover: #243c30;
@@ -22,7 +21,7 @@
 
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--surface);
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.6;
@@ -82,7 +81,7 @@
     .hero-media img, .product-media img, .addon-card img {
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      background: #ecefe9;
+      background: var(--surface);
     }
     .hero-media figcaption { padding: .35rem .6rem; font-size: .79rem; font-weight: 650; }
 
@@ -105,10 +104,23 @@
     .product-link { margin-top: auto; font-weight: 650; }
 
     .gallery-card { align-self: start; }
-    .gallery-card > img { aspect-ratio: 16 / 9; object-fit: contain; background: #222824; }
+    .gallery-card > img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--surface); }
     .gallery-caption { padding: .65rem .85rem; }
-    .compare-stage { position: relative; isolation: isolate; background: #222824; }
-    .compare-stage img { aspect-ratio: 16 / 9; object-fit: contain; }
+
+    .gallery-card.fog-preview {
+      grid-column: 1 / -1;
+      width: min(100%, 800px);
+      margin-inline: auto;
+      border: 0;
+      border-radius: 0;
+    }
+    .gallery-card.fog-preview > img {
+      aspect-ratio: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .compare-stage { position: relative; isolation: isolate; background: var(--surface); }
+    .compare-stage img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--surface); }
     .compare-stage .before {
       position: absolute;
       inset: 0;
@@ -137,10 +149,6 @@
     }
     .compare-control input { flex: 1; min-width: 4rem; margin: 0; accent-color: var(--accent); }
 
-    .faq { max-width: 780px; border-bottom: 1px solid var(--line); }
-    .faq details { border-top: 1px solid var(--line); padding: .8rem 0; }
-    .faq summary { cursor: pointer; font-weight: 650; }
-    .faq p { padding-top: .5rem; color: var(--muted); }
 
     .addons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .addon-card { display: block; color: var(--ink); text-decoration: none; }
@@ -168,7 +176,6 @@
       <nav class="site-nav" aria-label="Page navigation">
         <a href="#included">Included addons</a>
         <a href="#previews">Previews</a>
-        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
@@ -225,7 +232,7 @@
           </article>
           <article class="product-card">
             <div class="product-media">
-              <img loading="lazy" decoding="async" src="https://assets.superhivemarket.com/cache/a0276f8de0aab1a89de69868f7122897.gif" alt="Physical Fog thumbnail preview">
+              <img loading="lazy" decoding="async" src="https://assets.superhivemarket.com/cache/7c6b710e3854f6f4097030d621708bf5.jpg" alt="Physical Fog Pro product preview">
             </div>
 
             <div class="product-content">
@@ -310,15 +317,19 @@
             </div>
             <figcaption class="gallery-caption">Lazy Composer 2 Pro</figcaption>
           </figure>
-          <figure class="gallery-card">
+          <figure class="gallery-card fog-preview">
+            <img src="https://assets.superhivemarket.com/cache/a0276f8de0aab1a89de69868f7122897.gif" alt="Physical Fog Pro animated preview" loading="lazy" decoding="async">
+            <figcaption class="gallery-caption">Physical Fog Pro</figcaption>
+          </figure>
+          <figure class="gallery-card fog-preview">
             <img src="https://assets.superhivemarket.com/cache/13fad0dd72046ce890732f7b3184b88c.gif" alt="Physical Fog Pro atmospheric house preview" loading="lazy" decoding="async">
             <figcaption class="gallery-caption">Physical Fog Pro</figcaption>
           </figure>
-          <figure class="gallery-card">
+          <figure class="gallery-card fog-preview">
             <img src="https://assets.superhivemarket.com/cache/c708577ea86e9ff27969efe6143a6262.gif" alt="Physical Fog Pro volume fog preview with car in tunnel" loading="lazy" decoding="async">
             <figcaption class="gallery-caption">Volume Fog</figcaption>
           </figure>
-          <figure class="gallery-card">
+          <figure class="gallery-card fog-preview">
             <img src="https://assets.superhivemarket.com/cache/3d42518bcdf8ce78882ced239f5fc012.gif" alt="Physical Fog Pro forest fog preview" loading="lazy" decoding="async">
             <figcaption class="gallery-caption">Physical Fog Pro</figcaption>
           </figure>
@@ -358,30 +369,6 @@
             </div>
             <figcaption class="gallery-caption">Light Master Pro</figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="wrap">
-        <h2>FAQ</h2>
-        <div class="faq">
-          <details open>
-            <summary>Which addons are included?</summary>
-            <p>Light Master Pro, Physical Fog Pro, Lazy Composer 2 Pro, and Lazy Realism FX.</p>
-          </details>
-          <details>
-            <summary>Can I use the addons independently?</summary>
-            <p>Yes. Use the lighting, fog, scene effects, or compositing addon whenever your project calls for it.</p>
-          </details>
-          <details>
-            <summary>Which Blender versions are supported?</summary>
-            <p>Check the compatibility details on each linked product page before installing.</p>
-          </details>
-          <details>
-            <summary>Can I buy each addon separately?</summary>
-            <p>Yes. Each addon links to its own Superhive product page.</p>
-          </details>
         </div>
       </div>
     </section>
